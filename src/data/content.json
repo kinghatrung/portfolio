@@ -8,10 +8,10 @@
     "contact"
   ],
   "site": {
-    "title": "Huyen Minh — Frontend Engineer",
-    "description": "Huyen Minh is a Frontend Engineer specializing in Three.js, React, and immersive web experiences.",
+    "title": "Huyen Minh — Fullstack Developer",
+    "description": "Huyen Minh is a Fullstack Developer in Ha Noi building web and mobile apps with React, Next.js, React Native and Node.js.",
     "author": "Huyen Minh",
-    "ogDescription": "Building immersive 3D web experiences with React and Three.js.",
+    "ogDescription": "Building web and mobile products with React, Next.js, React Native and Node.js.",
     "loadingText": "LOADING EXPERIENCE",
     "favicon": "/favicon.svg"
   },
@@ -25,8 +25,8 @@
     "badge": "Available for new projects",
     "heading": "Hi, I'm [[Huyen]]",
     "headingSuffix": ".",
-    "role": "Frontend Engineer",
-    "description": "I craft immersive digital experiences at the intersection of engineering and art — combining React, Next and motion design to build things that feel alive.",
+    "role": "Fullstack Developer",
+    "description": "I build web and mobile products end to end with React, Next.js, React Native and Node.js — from real-time chat with video calls to admin systems for digital government platforms.",
     "primaryCtaLabel": "View Projects",
     "primaryCtaHref": "#projects",
     "secondaryCtaLabel": "Get in Touch",
@@ -40,8 +40,9 @@
     "label": "— About Me",
     "heading": "Engineering [[craft]] meets creative {{vision}}.",
     "paragraphs": [
-      "I'm a Frontend Engineer in Ha Noi City, Vietnam. I specialize in building performant, interactive web experiences using React, Next, Node, Express and modern animation libraries.",
-      "My work sits at the intersection of engineering precision and creative exploration — whether that's crafting smooth UI systems, or designing interactions that feel satisfying to use. I believe the web is the most accessible creative medium, and I take that seriously."
+      "I'm a Fullstack Developer based in Ha Noi, Vietnam, with a degree in Information Technology from Thai Nguyen University of Information and Communication Technology (2021–2025).",
+      "I work mainly in TypeScript: React and Next.js on the frontend, Node.js, Express and NestJS on the backend, and React Native with Expo for mobile.",
+      "At work I build admin web apps and mobile apps for digital government platforms. On my own I design, build and deploy full products — a real-time chat app with video calls and a room-rental platform with an AI assistant."
     ],
     "highlights": [
       {
@@ -83,51 +84,78 @@
     "heading": "Where I've [[worked]].",
     "items": [
       {
-        "title": "Frontend Engineer Intern",
-        "company": "Tech Startup",
-        "duration": "Jun 2024 – Sep 2024",
-        "description": "Built responsive React dashboards, integrated REST APIs, and improved core UI performance by 40% through code splitting and lazy loading techniques.",
+        "title": "Frontend Developer",
+        "company": "CBS Digital Operations · Web App (Super App)",
+        "duration": "Sep 2026 – Present",
+        "description": "Set up a Next.js 16 / React 19 app for document and task management inside a Super App ecosystem: admin layout, Keycloak SSO, the shared Super App SDK and UI kit, and screens for the internal news feed, internal chat, user roles and permissions, and approvals.",
         "technologies": [
-          "React",
+          "Next.js",
+          "React 19",
           "TypeScript",
+          "Ant Design",
           "Tailwind CSS",
-          "REST API"
+          "Zustand",
+          "Keycloak",
+          "TipTap"
         ]
       },
       {
-        "title": "Freelance Creative Developer",
-        "company": "Self-employed",
-        "duration": "Jan 2024 – Present",
-        "description": "Designed and developed immersive 3D web experiences for clients using Three.js and React Three Fiber. Delivered end-to-end solutions from design system to deployment.",
+        "title": "Frontend Developer",
+        "company": "Digital Citizen Admin Portal · Web App",
+        "duration": "May 2026 – Sep 2026",
+        "description": "Built the frontend architecture and shared component library, and led the Interaction module: field reports with status workflow and assignment, appointments, surveys, and public consultations with AI-assisted evaluation. Also built the statistics dashboard, digital map and Excel/PDF/DOCX reports.",
         "technologies": [
-          "Three.js",
-          "React Three Fiber",
-          "Framer Motion",
-          "GSAP"
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Ant Design",
+          "React Query",
+          "Zustand",
+          "Keycloak",
+          "SignalR",
+          "Leaflet"
         ]
       },
       {
-        "title": "Full-Stack Developer",
-        "company": "Open Source Projects",
-        "duration": "Aug 2023 – Present",
-        "description": "Contributed to open source projects, building full-stack features using Node.js, PostgreSQL, and WebSocket for real-time communication platforms.",
+        "title": "Lead Frontend & Backend API Developer",
+        "company": "MeetWork – Meeting Admin & Backend · Web App",
+        "duration": "2025 – 2026",
+        "description": "Built the meeting admin web app (schedules, rooms, documents, reports, dashboard) with Keycloak/JWT auth, SignalR real-time meetings and chat, and in-browser DOCX/PDF/Excel viewing. Wrote ASP.NET Core 8 APIs with EF Core and PostgreSQL, including multi-tenancy and MinIO storage.",
         "technologies": [
-          "Node.js",
+          "Next.js",
+          "ASP.NET Core 8",
+          "EF Core",
           "PostgreSQL",
-          "Socket.IO",
+          "SignalR",
+          "Keycloak",
+          "MinIO",
           "Docker"
         ]
       },
       {
-        "title": "Computer Science Student",
-        "company": "University",
-        "duration": "Sep 2022 – Present",
-        "description": "Pursuing Computer Science with a focus on web technologies, algorithms, and software engineering principles. Dean's List recipient for two consecutive semesters.",
+        "title": "Mobile Developer",
+        "company": "MeetWork – Paperless Meeting · Mobile App",
+        "duration": "2025 – 2026",
+        "description": "Developed new features and maintained a 15-module React Native paperless meeting app for phones and tablets: Jitsi video meetings, real-time face check-in, FCM + SignalR notifications, SSO via deep link, an in-app document viewer and a meeting-room tablet mode (Kotlin).",
         "technologies": [
-          "React",
-          "Next.js",
-          "Python",
-          "Data Structures"
+          "React Native",
+          "TypeScript",
+          "Jitsi SDK",
+          "SignalR",
+          "Firebase",
+          "Zustand",
+          "Kotlin"
+        ]
+      },
+      {
+        "title": "Frontend Developer",
+        "company": "DataHub File Management · Web App",
+        "duration": "2025 – 2026",
+        "description": "Built the UI for a file and folder management system: online file editing in the browser, drag-and-drop for files and folders, and large-file uploads with progress tracking.",
+        "technologies": [
+          "ReactJS",
+          "TypeScript",
+          "Ant Design"
         ]
       }
     ]
@@ -185,6 +213,26 @@
           {
             "name": "Bootstrap",
             "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+          },
+          {
+            "name": "Redux Toolkit",
+            "icon": ""
+          },
+          {
+            "name": "Zustand",
+            "icon": ""
+          },
+          {
+            "name": "TanStack Query",
+            "icon": ""
+          },
+          {
+            "name": "Ant Design",
+            "icon": ""
+          },
+          {
+            "name": "Shadcn/ui",
+            "icon": ""
           }
         ]
       },
@@ -211,6 +259,18 @@
           {
             "name": "Redis",
             "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg"
+          },
+          {
+            "name": "NestJS",
+            "icon": ""
+          },
+          {
+            "name": "Socket.IO",
+            "icon": ""
+          },
+          {
+            "name": "SignalR",
+            "icon": ""
           }
         ]
       },
@@ -237,6 +297,18 @@
           {
             "name": "VS Code",
             "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+          },
+          {
+            "name": "GitHub Actions",
+            "icon": ""
+          },
+          {
+            "name": "Nginx",
+            "icon": ""
+          },
+          {
+            "name": "Postman",
+            "icon": ""
           }
         ]
       }
@@ -250,24 +322,45 @@
     "viewAllHref": "https://github.com/kinghatrung",
     "items": [
       {
-        "title": "Real-time Chat Platform",
-        "description": "A modern real-time chat platform built as a full-stack monorepo with Web, Mobile and API applications.",
+        "title": "Mivo — Real-time Chat (Web & Mobile)",
+        "description": "Messenger-style chat app with voice and video calls, on Web and Mobile.",
         "image": "/uploads/1794162337400-screenshot-8.webp",
         "technologies": [
           "Next.js",
-          "React Native",
-          "Node.js",
-          "Express.js",
-          "TypeScript",
+          "React Native (Expo)",
+          "Express",
+          "MongoDB",
           "Socket.IO",
-          "MongoDB"
+          "Redis",
+          "LiveKit",
+          "Docker"
         ],
         "github": "https://github.com/kinghatrung/halo-chat-platform",
         "demo": "https://chat.kun.io.vn",
         "color": "#4f8ef7",
-        "details": "",
-        "facts": [],
-        "features": [],
+        "details": "Mivo is a real-time messaging app inspired by Messenger, built as a monorepo with a Next.js web app, an Expo mobile app and an Express API. I designed, built and deployed the whole stack on my own VPS.",
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Full-stack Developer"
+          },
+          {
+            "label": "Time",
+            "value": "2026 – Present"
+          },
+          {
+            "label": "Team",
+            "value": "Solo project"
+          }
+        ],
+        "features": [
+          "Real-time messaging with seen status, typing indicator, reply, forward and pinned messages",
+          "Voice and video calls with LiveKit (WebRTC)",
+          "Stories, friends, search and content reporting",
+          "Push notifications via Redis, BullMQ and Web Push",
+          "Expo mobile app with smooth Reanimated animations",
+          "Docker + GitHub Actions CI/CD deploying to a VPS behind Nginx and Cloudflare"
+        ],
         "gallery": [
           {
             "image": "/uploads/1794189999383-723c51e3-d78a-4bc8-9d5d-4fcebfb876f3.webp",
@@ -280,23 +373,44 @@
         ]
       },
       {
-        "title": "Room Finder Platform",
-        "description": "Smart rental platform for finding, listing, booking, and managing rooms across Web & Mobile.",
+        "title": "Trọ Ơi — Room Rental Platform with AI Assistant",
+        "description": "Connects tenants and landlords: listings, room search, chat, reviews and an AI assistant.",
         "image": "/uploads/jobit.webp",
         "technologies": [
           "Next.js",
-          "React Native",
-          "Node.js",
-          "Express.js",
-          "TypeScript",
-          "MongoDB"
+          "NestJS",
+          "MongoDB",
+          "Redis",
+          "Socket.IO",
+          "Gemini",
+          "Docker",
+          "GitHub Actions"
         ],
         "github": "https://github.com/kinghatrung/tro_oi_platform",
         "demo": "https://github.com/kinghatrung/tro_oi_platform",
         "color": "#7c3aed",
-        "details": "",
-        "facts": [],
-        "features": [],
+        "details": "Trọ Ơi connects tenants and landlords: post listings, search rooms by area and price on a map, chat in real time and leave reviews, plus a second-hand marketplace. An AI assistant finds rooms and pre-fills forms directly in the UI.",
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Full-stack Developer"
+          },
+          {
+            "label": "Time",
+            "value": "2026 – Present"
+          },
+          {
+            "label": "Team",
+            "value": "Solo project"
+          }
+        ],
+        "features": [
+          "SEO-friendly Next.js web app with filters and a Vietnam administrative map",
+          "NestJS API: OTP, Google and Facebook sign-in, listings, reviews, notifications",
+          "Real-time chat between tenants and landlords with Socket.IO",
+          "AI assistant (Gemini, function calling) that searches rooms and fills forms in the UI",
+          "Docker + GitHub Actions CI/CD deploying to a VPS"
+        ],
         "gallery": [
           {
             "image": "",
@@ -375,7 +489,7 @@
     ]
   },
   "footer": {
-    "tagline": "Frontend Engineer & Creative Developer",
+    "tagline": "Fullstack Developer · Web & Mobile",
     "copyright": "© 2026 Huyen Minh — Somewhere Between Dreams & Reality",
     "sourceLabel": "View Source",
     "sourceHref": "https://github.com/"
