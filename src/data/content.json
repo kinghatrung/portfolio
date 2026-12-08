@@ -387,7 +387,7 @@
           "GitHub Actions"
         ],
         "github": "https://github.com/kinghatrung/tro_oi_platform",
-        "demo": "https://github.com/kinghatrung/tro_oi_platform",
+        "demo": "https://room.kun.io.vn/",
         "color": "#7c3aed",
         "details": "Trọ Ơi connects tenants and landlords: post listings, search rooms by area and price on a map, chat in real time and leave reviews, plus a second-hand marketplace. An AI assistant finds rooms and pre-fills forms directly in the UI.",
         "facts": [
@@ -417,49 +417,6 @@
             "caption": ""
           }
         ]
-      },
-      {
-        "title": "News Aggregation Platform",
-        "description": "A full-stack news platform with separate Frontend, Backend and Machine Learning services for automated content moderation.",
-        "image": "/uploads/viet-news.webp",
-        "technologies": [
-          "React",
-          "Node.js",
-          "Express.js",
-          "Python",
-          "Flask",
-          "NLP",
-          "Machine Learning",
-          "MongoDB"
-        ],
-        "github": "https://github.com/kinghatrung/vietnews",
-        "demo": "https://vietnews.onrender.com/",
-        "color": "#f59e0b",
-        "details": "",
-        "facts": [],
-        "features": [],
-        "gallery": []
-      },
-      {
-        "title": "Insight - Blog & Analytics Platform",
-        "description": "Full-stack blog platform with analytics dashboard, RBAC, Redis view tracking, Cloudinary and modern React architecture.",
-        "image": "/uploads/in-blog.webp",
-        "technologies": [
-          "React",
-          "Node.js",
-          "Express.js",
-          "TypeScript",
-          "Redis",
-          "Cloudinary",
-          "MongoDB"
-        ],
-        "github": "https://github.com/kinghatrung/Insight_blog",
-        "demo": "https://insight-blog-eta.vercel.app/",
-        "color": "#f59e0b",
-        "details": "",
-        "facts": [],
-        "features": [],
-        "gallery": []
       }
     ]
   },
