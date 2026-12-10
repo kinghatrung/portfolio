@@ -354,21 +354,29 @@
       {
         "title": "Mivo — Real-time Chat (Web & Mobile)",
         "description": "Messenger-style chat app with voice and video calls, on Web and Mobile.",
-        "image": "/uploads/1794162337400-screenshot-8.webp",
+        "image": "/uploads/1796892685646-mivo-dang-nhap.webp",
         "technologies": [
           "Next.js",
           "React Native (Expo)",
+          "TypeScript",
           "Express",
           "MongoDB",
           "Socket.IO",
           "Redis",
+          "BullMQ",
           "LiveKit",
-          "Docker"
+          "Ant Design",
+          "Tailwind CSS",
+          "TanStack Query",
+          "Zustand",
+          "Cloudinary",
+          "Docker",
+          "GitHub Actions"
         ],
         "github": "https://github.com/kinghatrung/halo-chat-platform",
         "demo": "https://chat.kun.io.vn",
-        "color": "#4f8ef7",
-        "details": "Mivo is a real-time messaging app inspired by Messenger, built as a monorepo with a Next.js web app, an Expo mobile app and an Express API. I designed, built and deployed the whole stack on my own VPS.",
+        "color": "#4f46e5",
+        "details": "Mivo (chat.kun.io.vn) is a free, Messenger-style app for messaging, voice and video calls. It is a TypeScript monorepo with a Next.js 16 web app, an Expo mobile app and an Express API. Users chat one-to-one or in groups in real time, share photos and files, post stories and call each other in the browser; admins review reported content. The API scales across processes with a Redis adapter for Socket.IO and a BullMQ queue for push notifications. I designed, built and deployed the whole stack on my own VPS.",
         "facts": [
           {
             "label": "Role",
@@ -381,24 +389,39 @@
           {
             "label": "Team",
             "value": "Solo project"
+          },
+          {
+            "label": "Live",
+            "value": "chat.kun.io.vn"
           }
         ],
         "features": [
-          "Real-time messaging with seen status, typing indicator, reply, forward and pinned messages",
-          "Voice and video calls with LiveKit (WebRTC)",
-          "Stories, friends, search and content reporting",
-          "Push notifications via Redis, BullMQ and Web Push",
-          "Expo mobile app with smooth Reanimated animations",
-          "Docker + GitHub Actions CI/CD deploying to a VPS behind Nginx and Cloudflare"
+          "Real-time one-to-one and group chat over Socket.IO: seen status, typing indicator, reply, forward, reactions and pinned messages",
+          "Voice and video calls with screen sharing, built on LiveKit (WebRTC)",
+          "Photo and file sharing through Cloudinary, with signed links so only conversation members can open attachments",
+          "Stories, friend requests, blocking, global search and content reporting with an admin review flow",
+          "Web Push notifications sent by a BullMQ worker on Redis, so slow pushes never block chat",
+          "JWT sign-in with refresh tokens, rate limiting and HTML sanitizing on every message",
+          "SEO-ready Next.js web (sitemap, Open Graph image, structured data) and light/dark themes",
+          "Expo mobile app sharing the same API, with smooth Reanimated animations",
+          "Docker images built by GitHub Actions, deployed to a VPS behind Nginx and Cloudflare"
         ],
         "gallery": [
           {
+            "image": "/uploads/1796892685646-mivo-dang-nhap.webp",
+            "caption": "Trang đăng nhập Mivo"
+          },
+          {
+            "image": "/uploads/1796892685647-mivo-dang-ky.webp",
+            "caption": "Tạo tài khoản mới chỉ trong 30 giây"
+          },
+          {
             "image": "/uploads/1794189999383-723c51e3-d78a-4bc8-9d5d-4fcebfb876f3.webp",
-            "caption": "Giao diện màn hình Chat của người dùng"
+            "caption": "Màn hình chat: danh sách trò chuyện, story và tin nhắn nhóm"
           },
           {
             "image": "/uploads/1794190018888-606fe6c9-a058-42be-b437-8fec541508f3.webp",
-            "caption": "Giao diện khi người dùng call hoặc video call"
+            "caption": "Gọi thoại và gọi video ngay trên trình duyệt"
           }
         ]
       },
