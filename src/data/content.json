@@ -374,22 +374,27 @@
       },
       {
         "title": "Trọ Ơi — Room Rental Platform with AI Assistant",
-        "description": "Connects tenants and landlords: listings, room search, chat, reviews and an AI assistant.",
+        "description": "Rental platform connecting tenants and landlords: map search, real-time chat, reviews, a marketplace and an AI assistant.",
         "image": "/uploads/1796876249501-screenshot-4.webp",
         "technologies": [
           "Next.js",
           "NestJS",
+          "TypeScript",
           "MongoDB",
           "Redis",
           "Socket.IO",
+          "Firebase Auth",
+          "Ant Design",
+          "Tailwind CSS",
+          "MapLibre",
           "Gemini",
           "Docker",
           "GitHub Actions"
         ],
         "github": "https://github.com/kinghatrung/tro_oi_platform",
-        "demo": "https://room.kun.io.vn/",
+        "demo": "https://room.kun.io.vn",
         "color": "#7c3aed",
-        "details": "Trọ Ơi connects tenants and landlords: post listings, search rooms by area and price on a map, chat in real time and leave reviews, plus a second-hand marketplace. An AI assistant finds rooms and pre-fills forms directly in the UI.",
+        "details": "Trọ Ơi (room.kun.io.vn) helps people in Vietnam find and post rental rooms. It is a TypeScript monorepo with a Next.js 16 web app, a NestJS API and a separate AI assistant service. Tenants search rooms by area and price on a map, chat with landlords in real time and leave reviews; landlords manage listings in their own dashboard; admins moderate content with a full audit log. I designed, built and deployed the whole stack on my own VPS.",
         "facts": [
           {
             "label": "Role",
@@ -397,26 +402,28 @@
           },
           {
             "label": "Time",
-            "value": "2026 – Present"
+            "value": "08/2026 – Present"
           },
           {
             "label": "Team",
             "value": "Solo project"
+          },
+          {
+            "label": "Live",
+            "value": "room.kun.io.vn"
           }
         ],
         "features": [
-          "SEO-friendly Next.js web app with filters and a Vietnam administrative map",
-          "NestJS API: OTP, Google and Facebook sign-in, listings, reviews, notifications",
-          "Real-time chat between tenants and landlords with Socket.IO",
-          "AI assistant (Gemini, function calling) that searches rooms and fills forms in the UI",
-          "Docker + GitHub Actions CI/CD deploying to a VPS"
+          "SEO-first Next.js 16 web (Server Components, sitemap) with room search by area, price and an interactive MapLibre map",
+          "Sign-in with phone OTP, Google or Facebook via Firebase, exchanged for the API’s own JWT",
+          "Real-time chat and notifications over one Socket.IO connection, plus FCM push and email by user preference",
+          "Saved searches that alert users when a matching listing is posted",
+          "Chợ Ơi second-hand marketplace, reviews and content reporting",
+          "Landlord dashboard to post and manage listings; admin area with moderation, audit log, reports and statistics",
+          "AI assistant (Gemini, function calling) that searches rooms, compares prices and pre-fills listing forms — reads only the public API, never the database",
+          "Docker images built by GitHub Actions, deployed to a VPS behind Nginx and Cloudflare, Redis-backed rate limiting"
         ],
-        "gallery": [
-          {
-            "image": "",
-            "caption": ""
-          }
-        ]
+        "gallery": []
       }
     ]
   },
