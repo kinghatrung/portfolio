@@ -426,19 +426,111 @@
         "gallery": [
           {
             "image": "/uploads/1796877437380-tro-oi-home.webp",
-            "caption": "Trang chủ Trọ Ơi: tìm trọ theo khu vực, danh mục và tin mới đăng"
+            "caption": "Trang chủ: tìm trọ theo khu vực, danh mục và tin mới đăng"
           },
           {
             "image": "/uploads/1796877437381-tro-oi-search.webp",
-            "caption": "Trang tìm kiếm với bộ lọc giá, diện tích, tiện ích và lưu tìm kiếm"
+            "caption": "Tìm kiếm với bộ lọc giá, diện tích, phòng ngủ, tiện ích và nút lưu tìm kiếm"
+          },
+          {
+            "image": "/uploads/1796878435731-tro-oi-assistant.webp",
+            "caption": "Trợ lý AI hiểu câu hỏi tự nhiên, trả về thẻ tin phù hợp và tự lọc trang tìm kiếm"
           },
           {
             "image": "/uploads/1796877437382-tro-oi-detail.webp",
-            "caption": "Chi tiết tin cho thuê: thư viện ảnh, thông tin người đăng và nút chat"
+            "caption": "Chi tiết tin cho thuê: thư viện ảnh, thông tin người đăng, nút lưu và chat"
+          },
+          {
+            "image": "/uploads/1796878435733-tro-oi-account.webp",
+            "caption": "Trang cá nhân: thông tin người đăng, đánh giá và toàn bộ tin đăng"
+          },
+          {
+            "image": "/uploads/1796878435734-tro-oi-login.webp",
+            "caption": "Đăng nhập bằng số điện thoại (OTP), Google hoặc Facebook"
+          },
+          {
+            "image": "/uploads/1796878435735-tro-oi-chat.webp",
+            "caption": "Tin nhắn realtime giữa người thuê và người đăng, gắn kèm tin đang hỏi"
+          },
+          {
+            "image": "/uploads/1796878435736-tro-oi-notifications.webp",
+            "caption": "Thông báo và tuỳ chọn kênh nhận: trên web, đẩy trình duyệt, email"
+          },
+          {
+            "image": "/uploads/1796878435737-tro-oi-favorites.webp",
+            "caption": "Đã lưu: tin trọ, đồ Chợ Ơi và các tìm kiếm đã lưu"
+          },
+          {
+            "image": "/uploads/1796878435738-tro-oi-post-listing.webp",
+            "caption": "Đăng tin cho thuê theo từng bước, xem trước tin và mức hoàn thiện"
           },
           {
             "image": "/uploads/1796877437383-tro-oi-market.webp",
-            "caption": "Chợ Ơi: chợ đồ cũ cho người thuê trọ"
+            "caption": "Chợ Ơi: chợ đồ cũ cho người thuê trọ, phân theo danh mục"
+          },
+          {
+            "image": "/uploads/1796878435740-tro-oi-product.webp",
+            "caption": "Chi tiết món đồ Chợ Ơi: tình trạng, giá, liên hệ người bán qua chat, Zalo, điện thoại"
+          },
+          {
+            "image": "/uploads/1796878435741-tro-oi-post-product.webp",
+            "caption": "Đăng bán đồ trên Chợ Ơi"
+          },
+          {
+            "image": "/uploads/1796878435742-tro-oi-seller.webp",
+            "caption": "Kênh người đăng: thống kê lượt xem, lượt lưu, bản đồ tin đăng và tin xem nhiều nhất"
+          },
+          {
+            "image": "/uploads/1796878435743-tro-oi-seller-listings.webp",
+            "caption": "Kênh người đăng: quản lý tin cho thuê, hiệu quả và thời hạn từng tin"
+          },
+          {
+            "image": "/uploads/1796878435744-tro-oi-seller-products.webp",
+            "caption": "Kênh người đăng: quản lý đồ đang bán trên Chợ Ơi"
+          },
+          {
+            "image": "/uploads/1796878435745-tro-oi-admin.webp",
+            "caption": "Quản trị: tổng quan hệ thống, việc chờ duyệt và biểu đồ hoạt động 30 ngày"
+          },
+          {
+            "image": "/uploads/1796878435746-tro-oi-admin-users.webp",
+            "caption": "Quản trị: quản lý người dùng, vai trò, khoá tài khoản"
+          },
+          {
+            "image": "/uploads/1796878435747-tro-oi-admin-listings.webp",
+            "caption": "Quản trị: duyệt, ẩn, xoá tin trọ kèm ghi chú kiểm duyệt"
+          },
+          {
+            "image": "/uploads/1796878435748-tro-oi-admin-map.webp",
+            "caption": "Quản trị: bản đồ toàn bộ tin đăng, gom cụm theo khu vực"
+          },
+          {
+            "image": "/uploads/1796878435749-tro-oi-admin-products.webp",
+            "caption": "Quản trị: quản lý tin Chợ Ơi"
+          },
+          {
+            "image": "/uploads/1796878435750-tro-oi-admin-reports.webp",
+            "caption": "Quản trị: xử lý báo cáo vi phạm"
+          },
+          {
+            "image": "/uploads/1796878435751-tro-oi-admin-reviews.webp",
+            "caption": "Quản trị: duyệt đánh giá người đăng"
+          },
+          {
+            "image": "/uploads/1796878435752-tro-oi-admin-audit.webp",
+            "caption": "Quản trị: nhật ký mọi thao tác của quản trị viên"
+          },
+          {
+            "image": "/uploads/1796878435753-tro-oi-admin-ai.webp",
+            "caption": "Quản trị: xem lại hội thoại trợ lý AI, công cụ AI đã gọi và đánh giá 👍/👎"
+          },
+          {
+            "image": "/uploads/1796878435754-tro-oi-admin-pages.webp",
+            "caption": "Quản trị: soạn trang chính sách (điều khoản, bảo mật)"
+          },
+          {
+            "image": "/uploads/1796878435755-tro-oi-admin-settings.webp",
+            "caption": "Quản trị: thiết lập website (tên, mô tả SEO, liên hệ, giao diện)"
           }
         ]
       }
