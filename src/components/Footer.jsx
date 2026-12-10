@@ -6,16 +6,16 @@ import { socialIcons } from "../data/socialIcons";
 const { header, footer, contact } = content;
 
 const Footer = () => (
-  <footer className="relative" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }} aria-label="Site footer">
+  <footer className="relative" style={{ borderTop: "1px solid rgb(var(--ink) / 0.06)" }} aria-label="Site footer">
     <div className="max-container section-padding" style={{ paddingTop: "3rem", paddingBottom: "3rem" }}>
       <div className="flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Brand */}
         <div className="flex flex-col items-center md:items-start gap-1">
-          <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.02em", color: "#f1f5f9" }}>
+          <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.02em", color: "rgb(var(--fg))" }}>
             {header.logoText}
             <span style={{ color: "#4f8ef7" }}>{header.logoSuffix}</span>
           </span>
-          <span style={{ fontSize: 12, color: "rgba(241,245,249,0.35)", letterSpacing: "0.05em" }}>
+          <span style={{ fontSize: 12, color: "rgb(var(--fg) / 0.35)", letterSpacing: "0.05em" }}>
             {footer.tagline}
           </span>
         </div>
@@ -31,7 +31,7 @@ const Footer = () => (
                     e.preventDefault();
                     document.getElementById(link.id)?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  style={{ fontSize: 13, color: "rgba(241,245,249,0.4)", fontWeight: 500, transition: "color 0.2s" }}
+                  style={{ fontSize: 13, color: "rgb(var(--fg) / 0.4)", fontWeight: 500, transition: "color 0.2s" }}
                   className="hover:text-white"
                   data-cursor="hover"
                 >
@@ -54,9 +54,9 @@ const Footer = () => (
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg transition-all duration-200"
                 style={{
-                  color: "rgba(241,245,249,0.4)",
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.07)",
+                  color: "rgb(var(--fg) / 0.4)",
+                  background: "rgb(var(--ink) / 0.04)",
+                  border: "1px solid rgb(var(--ink) / 0.07)",
                 }}
                 aria-label={s.label}
                 data-cursor="open"
@@ -71,15 +71,15 @@ const Footer = () => (
       {/* Bottom bar */}
       <div
         className="flex flex-col sm:flex-row items-center justify-between gap-2 mt-8 pt-6"
-        style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
+        style={{ borderTop: "1px solid rgb(var(--ink) / 0.05)" }}
       >
-        <p style={{ fontSize: 12, color: "rgba(241,245,249,0.25)" }}>{footer.copyright}</p>
+        <p style={{ fontSize: 12, color: "rgb(var(--fg) / 0.25)" }}>{footer.copyright}</p>
         <a
           href={footer.sourceHref}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-1 text-xs transition-colors duration-200"
-          style={{ color: "rgba(241,245,249,0.25)" }}
+          style={{ color: "rgb(var(--fg) / 0.25)" }}
           data-cursor="open"
         >
           {footer.sourceLabel} <ArrowUpRight size={12} />

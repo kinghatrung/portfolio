@@ -56,12 +56,52 @@
   --breakpoint-xl: 1280px;
 }
 
+/* Theme tokens are RGB triplets so components can add alpha: rgb(var(--fg) / 0.5).
+   --fg: text, --ink: tint for subtle surfaces/borders, --card/--panel: card and modal backgrounds. */
+:root,
+.admin-root {
+  --bg: 5 8 22;
+  --fg: 241 245 249;
+  --ink: 255 255 255;
+  --card: 10 15 30;
+  --panel: 13 17 23;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: 246 248 252;
+  --fg: 15 23 42;
+  --ink: 15 23 42;
+  --card: 255 255 255;
+  --panel: 255 255 255;
+  color-scheme: light;
+}
+
+/* Admin is styled for dark only; its pages cover the viewport, so it paints its own dark background. */
+.admin-root {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+/* SplitText word masks (Reveal split): pad the mask so Vietnamese diacritics and descenders aren't clipped. */
+.split-word-mask {
+  padding: 0.12em 0 0.18em;
+  margin: -0.12em 0 -0.18em;
+}
+
+/* Dark-on-transparent logos (e.g. three.js) need inverting on the dark theme only */
+.invert-on-dark {
+  filter: invert(1);
+}
+:root[data-theme="light"] .invert-on-dark {
+  filter: none;
+}
+
 @layer base {
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    color-scheme: dark;
   }
 
   html {
@@ -76,8 +116,9 @@
       BlinkMacSystemFont,
       "Segoe UI",
       sans-serif;
-    background-color: #050816;
-    color: #f1f5f9;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    transition: background-color 0.3s ease, color 0.3s ease;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -113,7 +154,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #050816;
+    background: rgb(var(--bg));
   }
 
   ::-webkit-scrollbar-thumb {
@@ -131,7 +172,7 @@
   /* Selection */
   ::selection {
     background: rgba(79, 142, 247, 0.3);
-    color: #f1f5f9;
+    color: rgb(var(--fg));
   }
 }
 
@@ -181,14 +222,18 @@
 }
 
 .text-gradient-blue {
-  background: linear-gradient(135deg, #4f8ef7 0%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  --text-gradient: linear-gradient(135deg, #4f8ef7 0%, #22d3ee 100%);
 }
 
 .text-gradient-violet {
-  background: linear-gradient(135deg, #7c3aed 0%, #4f8ef7 100%);
+  --text-gradient: linear-gradient(135deg, #7c3aed 0%, #4f8ef7 100%);
+}
+
+/* Split words (Reveal split) are transformed children, which don't show the parent's clipped background,
+   so each word paints the gradient itself. */
+[class*="text-gradient-"],
+[class*="text-gradient-"] .split-word {
+  background: var(--text-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -196,10 +241,10 @@
 
 /* ── Glass helpers ── */
 .glass {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--ink) / 0.04);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgb(var(--ink) / 0.08);
 }
 
 .glass-hover {
@@ -209,8 +254,8 @@
 }
 
 .glass-hover:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: rgb(var(--ink) / 0.07);
+  border-color: rgb(var(--ink) / 0.16);
 }
 
 /* ── Glow helpers ── */

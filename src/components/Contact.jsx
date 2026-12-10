@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { MailIcon } from "./ui/SocialIcons";
 import RichText from "./ui/RichText";
+import Reveal from "./ui/Reveal";
 import content from "../data";
 import { socialIcons } from "../data/socialIcons";
 
@@ -45,11 +45,9 @@ const Contact = () => {
 
       <div className="max-container relative z-10">
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+          <Reveal
+            as="p"
+            split
             style={{
               fontSize: 12,
               letterSpacing: "0.35em",
@@ -60,41 +58,34 @@ const Contact = () => {
             }}
           >
             {contact.label}
-          </motion.p>
+          </Reveal>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          <Reveal
+            as="h2"
+            split
             className="display-lg mb-6"
             style={{ lineHeight: 1.05 }}
           >
             <RichText text={contact.heading} />
-          </motion.h2>
+          </Reveal>
 
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 }}
+          <Reveal
+            as="p"
+            from={{ y: 140, skewY: 5 }}
             style={{
               fontSize: "1.05rem",
               lineHeight: 1.75,
-              color: "rgba(241,245,249,0.5)",
+              color: "rgb(var(--fg) / 0.5)",
               marginBottom: 48,
               maxWidth: 480,
             }}
           >
             {contact.description}
-          </motion.p>
+          </Reveal>
 
           {/* Primary CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.25 }}
+          <Reveal
+            from={{ y: 200, scale: 0.6, rotationX: 40, transformPerspective: 800 }}
             className="flex flex-col sm:flex-row gap-4 mb-16"
           >
             <a
@@ -118,9 +109,9 @@ const Contact = () => {
               onClick={copyEmail}
               className="flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-base transition-all duration-200"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                color: "rgba(241,245,249,0.7)",
+                background: "rgb(var(--ink) / 0.04)",
+                border: "1px solid rgb(var(--ink) / 0.1)",
+                color: "rgb(var(--fg) / 0.7)",
               }}
               data-cursor="hover"
               aria-label="Copy email address"
@@ -128,14 +119,11 @@ const Contact = () => {
               {copied ? <Check size={18} style={{ color: "#22d3ee" }} /> : <Copy size={18} />}
               {copied ? "Copied!" : EMAIL}
             </button>
-          </motion.div>
+          </Reveal>
 
           {/* Social links */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.35 }}
+          <Reveal
+            from={{ y: 140, rotation: 12, scale: 0.6, stagger: 0.1 }}
             className="flex flex-wrap justify-center items-center gap-4"
           >
             {contact.socials.map((link) => {
@@ -146,11 +134,11 @@ const Contact = () => {
                   href={link.href}
                   target={link.href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm transition-colors duration-200"
                   style={{
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    color: "rgba(241,245,249,0.6)",
+                    background: "rgb(var(--ink) / 0.04)",
+                    border: "1px solid rgb(var(--ink) / 0.08)",
+                    color: "rgb(var(--fg) / 0.6)",
                   }}
                   data-cursor="open"
                   aria-label={link.label}
@@ -160,7 +148,7 @@ const Contact = () => {
                 </a>
               );
             })}
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

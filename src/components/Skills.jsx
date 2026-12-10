@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import Reveal from "./ui/Reveal";
 import RichText from "./ui/RichText";
 import content from "../data";
 
@@ -10,17 +10,17 @@ const SkillIcon = ({ skill, categoryColor }) => {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <motion.div
+    <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      whileHover={{ scale: 1.12, y: -4 }}
-      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className="relative flex flex-col items-center gap-2 p-4 rounded-xl cursor-none"
       style={{
-        background: hovered ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.03)",
-        border: `1px solid ${hovered ? categoryColor + "40" : "rgba(255,255,255,0.07)"}`,
+        background: hovered ? "rgb(var(--ink) / 0.07)" : "rgb(var(--ink) / 0.03)",
+        border: `1px solid ${hovered ? categoryColor + "40" : "rgb(var(--ink) / 0.07)"}`,
         boxShadow: hovered ? `0 0 20px ${categoryColor}20` : "none",
-        transition: "background 0.2s, border-color 0.2s, box-shadow 0.2s",
+        transform: hovered ? "translateY(-4px) scale(1.12)" : "none",
+        transition:
+          "background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
         minWidth: 80,
       }}
       data-cursor="hover"
@@ -37,11 +37,11 @@ const SkillIcon = ({ skill, categoryColor }) => {
             decoding="async"
             width={32}
             height={32}
+            className={skill.icon.includes("threejs") ? "invert-on-dark" : undefined}
             style={{
               width: 32,
               height: 32,
               objectFit: "contain",
-              filter: skill.icon.includes("threejs") ? "invert(1)" : "none",
               opacity: hovered ? 1 : 0.85,
               transition: "opacity 0.2s",
             }}
@@ -72,7 +72,7 @@ const SkillIcon = ({ skill, categoryColor }) => {
           fontSize: 11,
           fontWeight: 600,
           letterSpacing: "0.02em",
-          color: hovered ? "#f1f5f9" : "rgba(241,245,249,0.45)",
+          color: hovered ? "rgb(var(--fg))" : "rgb(var(--fg) / 0.45)",
           transition: "color 0.2s",
           textAlign: "center",
           lineHeight: 1.2,
@@ -83,15 +83,14 @@ const SkillIcon = ({ skill, categoryColor }) => {
 
       {/* Tooltip glow on hover */}
       {hovered && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 4 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.15 }}
+        <Reveal
+          play
+          from={{ scale: 0.8, y: 4, duration: 0.15 }}
           style={{
             position: "absolute",
             bottom: -28,
             left: "50%",
-            transform: "translateX(-50%)",
+            translate: "-50% 0", // not transform: GSAP owns transform here
             fontSize: 10,
             fontWeight: 700,
             letterSpacing: "0.1em",
@@ -105,9 +104,9 @@ const SkillIcon = ({ skill, categoryColor }) => {
           }}
         >
           {skill.name}
-        </motion.div>
+        </Reveal>
       )}
-    </motion.div>
+    </div>
   );
 };
 
@@ -122,11 +121,9 @@ const Skills = () => {
     <section id="skills" className="relative section-padding" aria-label="Skills">
       <span className="hash-span" />
       <div className="max-container">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+        <Reveal
+          as="p"
+          split
           style={{
             fontSize: 12,
             letterSpacing: "0.35em",
@@ -137,23 +134,18 @@ const Skills = () => {
           }}
         >
           {skills.label}
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+        </Reveal>
+        <Reveal
+          as="h2"
+          split
           className="display-md mb-8"
         >
           <RichText text={skills.heading} />
-        </motion.h2>
+        </Reveal>
 
         {/* Category filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+        <Reveal
+          from={{ y: 120, rotation: 8, stagger: 0.06 }}
           className="flex flex-wrap gap-2 mb-12"
           role="tablist"
           aria-label="Skill categories"
@@ -164,27 +156,22 @@ const Skills = () => {
               onClick={() => setActiveCategory(cat)}
               role="tab"
               aria-selected={activeCategory === cat}
-              className="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
+              className="px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200"
               style={{
-                background: activeCategory === cat ? "rgba(79,142,247,0.15)" : "rgba(255,255,255,0.04)",
-                border: `1px solid ${activeCategory === cat ? "rgba(79,142,247,0.4)" : "rgba(255,255,255,0.07)"}`,
-                color: activeCategory === cat ? "#4f8ef7" : "rgba(241,245,249,0.5)",
+                background: activeCategory === cat ? "rgba(79,142,247,0.15)" : "rgb(var(--ink) / 0.04)",
+                border: `1px solid ${activeCategory === cat ? "rgba(79,142,247,0.4)" : "rgb(var(--ink) / 0.07)"}`,
+                color: activeCategory === cat ? "#4f8ef7" : "rgb(var(--fg) / 0.5)",
               }}
             >
               {cat}
             </button>
           ))}
-        </motion.div>
+        </Reveal>
 
         {/* Skill grids per category */}
         <div className="flex flex-col gap-12">
           {filteredCategories.map((category, ci) => (
-            <motion.div
-              key={category.name}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: ci * 0.1 }}
-            >
+            <Reveal key={category.name} play from={{ y: 20, duration: 0.4, delay: ci * 0.1 }}>
               <div className="flex items-center gap-3 mb-6">
                 <div style={{ width: 4, height: 20, borderRadius: 2, background: category.color }} />
                 <h3
@@ -199,20 +186,19 @@ const Skills = () => {
                   {category.name}
                 </h3>
               </div>
-              <div className="flex flex-wrap gap-3" role="list" aria-label={`${category.name} skills`}>
-                {category.skills.map((skill, si) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: si * 0.05 }}
-                  >
+              <Reveal
+                className="flex flex-wrap gap-3"
+                role="list"
+                aria-label={`${category.name} skills`}
+                from={{ scale: 0, y: 120, rotation: -90, stagger: 0.05, ease: "back.out(1.6)" }}
+              >
+                {category.skills.map((skill) => (
+                  <div key={skill.name}>
                     <SkillIcon skill={skill} categoryColor={category.color} />
-                  </motion.div>
+                  </div>
                 ))}
-              </div>
-            </motion.div>
+              </Reveal>
+            </Reveal>
           ))}
         </div>
       </div>

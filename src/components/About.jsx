@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Suspense, lazy } from "react";
 import {
   MapPin,
@@ -17,6 +16,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import RichText from "./ui/RichText";
+import Reveal from "./ui/Reveal";
 import content from "../data";
 
 const FloatingGeometry = lazy(() => import("./three/FloatingGeometry"));
@@ -25,25 +25,14 @@ const { about } = content;
 // Keep in sync with HIGHLIGHT_ICONS in admin/schema.js
 const icons = { Code2, Layers, Zap, Sparkles, Rocket, Heart, Star, Globe, Cpu, Palette, Shield, Terminal, Smartphone };
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
-};
-
 const About = () => (
   <section id="about" className="relative section-padding" aria-label="About">
     <span className="hash-span" />
     <div className="max-container">
       {/* Label */}
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+      <Reveal
+        as="p"
+        split
         style={{
           fontSize: 12,
           letterSpacing: "0.35em",
@@ -54,37 +43,30 @@ const About = () => (
         }}
       >
         {about.label}
-      </motion.p>
+      </Reveal>
 
       <div className="flex flex-col lg:flex-row items-start gap-16">
         {/* Left — bio */}
-        <motion.div
-          className="flex-1 space-y-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-        >
-          <motion.h2 variants={itemVariants} className="display-md">
+        <Reveal className="flex-1 space-y-6" from={{ y: 160, skewY: 6, stagger: 0.2 }}>
+          <Reveal as="h2" split data-static className="display-md">
             <RichText text={about.heading} />
-          </motion.h2>
+          </Reveal>
 
           {about.paragraphs.map((paragraph, i) => (
-            <motion.p
+            <p
               key={i}
-              variants={itemVariants}
-              style={{ fontSize: "1.05rem", lineHeight: 1.8, color: "rgba(241,245,249,0.6)" }}
+              style={{ fontSize: "1.05rem", lineHeight: 1.8, color: "rgb(var(--fg) / 0.6)" }}
             >
               {paragraph}
-            </motion.p>
+            </p>
           ))}
 
           {/* Highlights */}
-          <motion.div variants={itemVariants} className="flex flex-col gap-3 pt-2">
+          <div className="flex flex-col gap-3 pt-2">
             {about.highlights.map((h, i) => {
               const Icon = icons[h.icon] || Sparkles;
               return (
-                <div key={i} className="flex items-center gap-3" style={{ color: "rgba(241,245,249,0.7)" }}>
+                <div key={i} className="flex items-center gap-3" style={{ color: "rgb(var(--fg) / 0.7)" }}>
                   <span style={{ color: "#4f8ef7" }}>
                     <Icon size={18} />
                   </span>
@@ -92,23 +74,23 @@ const About = () => (
                 </div>
               );
             })}
-          </motion.div>
+          </div>
 
           {/* Location */}
           {about.location && (
-            <motion.div variants={itemVariants} className="flex items-center gap-2 pt-2">
+            <div className="flex items-center gap-2 pt-2">
               <MapPin size={14} style={{ color: "#4f8ef7" }} />
-              <span style={{ fontSize: "0.9rem", color: "rgba(241,245,249,0.4)" }}>{about.location}</span>
-            </motion.div>
+              <span style={{ fontSize: "0.9rem", color: "rgb(var(--fg) / 0.4)" }}>{about.location}</span>
+            </div>
           )}
 
           {/* Stats */}
-          <motion.div variants={itemVariants} className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
             {about.stats.map((s, i) => (
               <div
                 key={i}
                 className="flex flex-col items-center justify-center p-4 rounded-xl"
-                style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}
+                style={{ background: "rgb(var(--ink) / 0.03)", border: "1px solid rgb(var(--ink) / 0.07)" }}
               >
                 <span
                   style={{
@@ -120,20 +102,17 @@ const About = () => (
                 >
                   {s.value}
                 </span>
-                <span style={{ fontSize: 11, color: "rgba(241,245,249,0.4)", marginTop: 4, textAlign: "center" }}>
+                <span style={{ fontSize: 11, color: "rgb(var(--fg) / 0.4)", marginTop: 4, textAlign: "center" }}>
                   {s.label}
                 </span>
               </div>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </Reveal>
 
         {/* Right — 3D object */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        <Reveal
+          from={{ scale: 0.2, rotation: -60, y: 200 }}
           className="flex-shrink-0 lg:w-80 w-full"
           style={{ height: 320 }}
           aria-hidden="true"
@@ -157,7 +136,7 @@ const About = () => (
               <FloatingGeometry />
             </Suspense>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </div>
   </section>

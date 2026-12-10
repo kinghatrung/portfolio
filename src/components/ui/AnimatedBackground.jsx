@@ -92,7 +92,7 @@ const AnimatedBackground = () => {
             radial-gradient(circle at 50% 30%, rgba(79, 142, 247, 0.04) 0, rgba(124, 58, 237, 0.02) 30vw, transparent 60vw),
             radial-gradient(ellipse 80% 60% at 20% 10%, rgba(79, 142, 247, 0.06) 0%, transparent 60%),
             radial-gradient(ellipse 60% 40% at 80% 80%, rgba(124, 58, 237, 0.06) 0%, transparent 60%),
-            #050816
+            rgb(var(--bg))
           `,
         }}
       />

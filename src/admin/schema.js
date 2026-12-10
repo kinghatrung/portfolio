@@ -65,6 +65,19 @@ export const sections = [
     ],
   },
   {
+    id: "showcase",
+    title: "Dải chữ chạy",
+    orderable: true,
+    fields: [
+      list("lines", "Các dòng chữ", {
+        itemLabel: "text",
+        hint: "Chữ chạy sang phải khi cuộn xuống. Màu nhấn dùng cho viền, nền mờ và chữ gradient của dòng lớn.",
+        fields: [text("text", "Nội dung"), color("color", "Màu nhấn")],
+      }),
+      textarea("description", "Đoạn mô tả bên dưới", { hint: HIDE_HINT }),
+    ],
+  },
+  {
     id: "about",
     title: "About Me",
     orderable: true,

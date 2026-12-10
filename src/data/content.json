@@ -1,6 +1,7 @@
 {
   "sectionOrder": [
     "hero",
+    "showcase",
     "about",
     "experience",
     "skills",
@@ -34,6 +35,35 @@
     "status": "Open to Work",
     "location": "Ha Noi City, VN",
     "scrollLabel": "SCROLL"
+  },
+  "showcase": {
+    "lines": [
+      {
+        "text": "Build anything",
+        "color": "#4f8ef7"
+      },
+      {
+        "text": "Web, mobile & everything between",
+        "color": "#7c3aed"
+      },
+      {
+        "text": "Real-time by default",
+        "color": "#22d3ee"
+      },
+      {
+        "text": "Clean code, fast UI",
+        "color": "#22d3ee"
+      },
+      {
+        "text": "From idea to production",
+        "color": "#4f8ef7"
+      },
+      {
+        "text": "End to end",
+        "color": "#7c3aed"
+      }
+    ],
+    "description": "From pixel-perfect interfaces to the APIs and servers behind them, I build the whole product and make it feel alive."
   },
   "about": {
     "navLabel": "About",

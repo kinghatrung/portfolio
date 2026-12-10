@@ -5,6 +5,7 @@ import AnimatedBackground from "./components/ui/AnimatedBackground";
 import LoadingScreen from "./components/ui/LoadingScreen";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Showcase from "./components/Showcase";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
@@ -16,7 +17,7 @@ import content from "./data";
 const AdminLogin = lazy(() => import("./admin/AdminLogin"));
 const Admin = lazy(() => import("./admin/Admin"));
 
-const sections = { hero: Hero, about: About, experience: Experience, skills: Skills, projects: Projects, contact: Contact };
+const sections = { hero: Hero, showcase: Showcase, about: About, experience: Experience, skills: Skills, projects: Projects, contact: Contact };
 
 function Portfolio() {
   const [loaded, setLoaded] = useState(true);
@@ -35,7 +36,8 @@ function Portfolio() {
         aria-hidden={!loaded}
       >
         <Navbar />
-        <main>
+        {/* clip: scroll reveals start some elements off to the side; that must not make the page scroll sideways */}
+        <main className="overflow-x-clip">
           {content.sectionOrder.map((id) => {
             const Section = sections[id];
             return Section && <Section key={id} />;

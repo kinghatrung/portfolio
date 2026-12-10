@@ -1,10 +1,38 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import content from "../../data";
 
 const LoadingScreen = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [show, setShow] = useState(true);
+  const ref = useRef(null);
+
+  useGSAP(
+    () => {
+      gsap.from("[data-mark]", { opacity: 0, scale: 0.8, duration: 0.5, ease: "power1.out" });
+      gsap.from("[data-progress]", { opacity: 0, y: 10, duration: 0.4, delay: 0.3 });
+    },
+    { scope: ref },
+  );
+
+  const finished = progress === 100;
+  useGSAP(
+    () => {
+      if (!finished) return;
+      gsap.to(ref.current, {
+        opacity: 0,
+        duration: 0.4,
+        delay: 0.3,
+        ease: "power1.inOut",
+        onComplete: () => {
+          setShow(false);
+          onComplete?.();
+        },
+      });
+    },
+    { dependencies: [finished] },
+  );
 
   useEffect(() => {
     // Animate progress bar
@@ -14,34 +42,25 @@ const LoadingScreen = ({ onComplete }) => {
       if (current >= 100) {
         current = 100;
         clearInterval(interval);
-        setTimeout(() => {
-          setShow(false);
-          setTimeout(() => onComplete?.(), 400);
-        }, 300);
       }
       setProgress(Math.min(current, 100));
     }, 120);
 
     return () => clearInterval(interval);
-  }, [onComplete]);
+  }, []);
 
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
+    show && (
+        <div
+          ref={ref}
           className="fixed inset-0 z-[9990] flex flex-col items-center justify-center"
-          style={{ background: "#050816" }}
+          style={{ background: "rgb(var(--bg))" }}
           role="status"
           aria-label="Loading portfolio"
         >
           {/* Logo mark */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+          <div
+            data-mark
             className="mb-16 flex flex-col items-center gap-6"
           >
             {/* Geometric mark */}
@@ -85,7 +104,7 @@ const LoadingScreen = ({ onComplete }) => {
                 style={{
                   fontSize: 11,
                   letterSpacing: "0.4em",
-                  color: "rgba(241,245,249,0.4)",
+                  color: "rgb(var(--fg) / 0.4)",
                   fontWeight: 500,
                   textTransform: "uppercase",
                 }}
@@ -93,13 +112,11 @@ const LoadingScreen = ({ onComplete }) => {
                 {content.site.loadingText}
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Progress */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.4 }}
+          <div
+            data-progress
             className="flex flex-col items-center gap-3"
             style={{ width: 240 }}
           >
@@ -108,15 +125,15 @@ const LoadingScreen = ({ onComplete }) => {
               style={{
                 width: "100%",
                 height: 1,
-                background: "rgba(255,255,255,0.08)",
+                background: "rgb(var(--ink) / 0.08)",
                 borderRadius: 1,
                 overflow: "hidden",
               }}
             >
-              <motion.div
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
+              <div
                 style={{
+                  width: `${progress}%`,
+                  transition: "width 0.15s ease-out",
                   height: "100%",
                   background: "linear-gradient(90deg, #4f8ef7, #22d3ee)",
                   borderRadius: 1,
@@ -135,10 +152,9 @@ const LoadingScreen = ({ onComplete }) => {
             >
               {Math.round(progress).toString().padStart(2, "0")} %
             </span>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+        </div>
+      )
   );
 };
 

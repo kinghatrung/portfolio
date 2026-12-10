@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
 import RichText from "./ui/RichText";
+import Reveal from "./ui/Reveal";
 import content from "../data";
 
 const { experience } = content;
@@ -8,24 +8,8 @@ const TimelineCard = ({ exp, index }) => {
   const isLeft = index % 2 === 0;
 
   return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        x: isLeft ? -40 : 40,
-      }}
-      whileInView={{
-        opacity: 1,
-        x: 0,
-      }}
-      viewport={{
-        once: true,
-        margin: "-60px",
-      }}
-      transition={{
-        duration: 0.6,
-        ease: [0.16, 1, 0.3, 1],
-        delay: 0.1,
-      }}
+    <Reveal
+      from={{ x: isLeft ? -320 : 320, y: 80, rotation: isLeft ? -14 : 14, scale: 0.75 }}
       className="w-full"
     >
       <div
@@ -42,7 +26,7 @@ const TimelineCard = ({ exp, index }) => {
               style={{
                 fontSize: "1.05rem",
                 fontWeight: 700,
-                color: "#f1f5f9",
+                color: "rgb(var(--fg))",
                 marginBottom: 2,
               }}
             >
@@ -65,7 +49,7 @@ const TimelineCard = ({ exp, index }) => {
               fontSize: 11,
               fontWeight: 500,
               letterSpacing: "0.05em",
-              color: "rgba(241,245,249,0.4)",
+              color: "rgb(var(--fg) / 0.4)",
               whiteSpace: "nowrap",
               marginTop: 2,
             }}
@@ -78,7 +62,7 @@ const TimelineCard = ({ exp, index }) => {
           style={{
             fontSize: "0.9rem",
             lineHeight: 1.7,
-            color: "rgba(241,245,249,0.55)",
+            color: "rgb(var(--fg) / 0.55)",
             marginBottom: 16,
           }}
         >
@@ -105,7 +89,7 @@ const TimelineCard = ({ exp, index }) => {
           ))}
         </div>
       </div>
-    </motion.div>
+    </Reveal>
   );
 };
 
@@ -115,11 +99,9 @@ const Experience = () => (
 
     <div className="max-container">
       {/* Header */}
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+      <Reveal
+        as="p"
+        split
         style={{
           fontSize: 12,
           letterSpacing: "0.35em",
@@ -130,29 +112,23 @@ const Experience = () => (
         }}
       >
         {experience.label}
-      </motion.p>
+      </Reveal>
 
-      <motion.h2
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.1 }}
+      <Reveal
+        as="h2"
+        split
         className="display-md mb-16"
       >
         <RichText text={experience.heading} />
-      </motion.h2>
+      </Reveal>
 
       {/* Timeline */}
       <div className="relative">
         {/* Vertical line */}
-        <motion.div
-          initial={{ scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 1.2,
-            ease: "easeInOut",
-          }}
+        <Reveal
+          from={{ scaleY: 0, ease: "none" }}
+          // the line grows with the scroll through the whole timeline
+          scroll={{ start: "top 70%", end: "clamp(bottom 70%)" }}
           className="
             absolute
             left-[7px]
@@ -178,16 +154,8 @@ const Experience = () => (
               "
             >
               {/* Timeline dot */}
-              <motion.div
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.4,
-                  delay: 0.2,
-                  type: "spring",
-                  bounce: 0.4,
-                }}
+              <Reveal
+                from={{ scale: 0, ease: "back.out(3)" }}
                 className="
                   absolute
                   left-[1px]
@@ -200,7 +168,7 @@ const Experience = () => (
                   height: 14,
                   borderRadius: "50%",
                   background: "#4f8ef7",
-                  border: "3px solid #050816",
+                  border: "3px solid rgb(var(--bg))",
                   boxShadow: "0 0 12px rgba(79,142,247,0.6)",
                   zIndex: 2,
                 }}

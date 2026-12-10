@@ -1,10 +1,15 @@
 import { useRef, useCallback } from "react";
-import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowDown, ExternalLink } from "lucide-react";
 import { GithubIcon } from "./ui/SocialIcons";
 import { Suspense, lazy } from "react";
 import RichText from "./ui/RichText";
+import Reveal from "./ui/Reveal";
 import content from "../data";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const HeroScene = lazy(() => import("./three/HeroScene"));
 const { hero } = content;
@@ -20,18 +25,22 @@ const Hero = () => {
     };
   }, []);
 
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
-  };
+  // Parallax as the hero scrolls away: the text drifts up and fades, the 3D scene lags behind. Scrubbed, so
+  // scrolling back up rewinds it.
+  const sectionRef = useRef(null);
+  useGSAP(
+    () => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const scrollTrigger = { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: 0.8 };
+      gsap.to("[data-parallax=text]", { y: -180, opacity: 0, ease: "none", scrollTrigger });
+      gsap.to("[data-parallax=scene]", { y: 160, ease: "none", scrollTrigger: { ...scrollTrigger } });
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="relative w-full min-h-screen flex items-center overflow-hidden"
       onMouseMove={onMouseMove}
@@ -40,15 +49,15 @@ const Hero = () => {
       <div className="max-container section-padding w-full">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 min-h-[80vh]">
           {/* Left — Text */}
-          <motion.div
+          <Reveal
+            play
+            data-parallax="text"
             className="flex-1 flex flex-col justify-center z-10"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
+            from={{ y: 40, duration: 0.7, stagger: 0.12, delay: 0.2 }}
           >
             {/* Status badge */}
             {hero.badge && (
-              <motion.div variants={itemVariants} className="mb-6">
+              <div className="mb-6">
                 <span
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium"
                   style={{
@@ -69,36 +78,34 @@ const Hero = () => {
                   />
                   {hero.badge}
                 </span>
-              </motion.div>
+              </div>
             )}
 
             {/* Main heading */}
             {/* Not animated: it is the largest element, and fading it in delayed LCP (it plays behind the loading screen anyway). */}
-            <h1 className="display-xl mb-4" style={{ color: "#f1f5f9" }}>
+            <h1 data-static className="display-xl mb-4" style={{ color: "rgb(var(--fg))" }}>
               <RichText text={hero.heading} />
               <span style={{ color: "rgba(79,142,247,0.6)" }}>{hero.headingSuffix}</span>
             </h1>
 
             {/* Role */}
-            <motion.h2
-              variants={itemVariants}
+            <h2
               className="display-md mb-6"
-              style={{ color: "rgba(241,245,249,0.5)", fontWeight: 600 }}
+              style={{ color: "rgb(var(--fg) / 0.5)", fontWeight: 600 }}
             >
               {hero.role}
-            </motion.h2>
+            </h2>
 
             {/* Description */}
-            <motion.p
-              variants={itemVariants}
+            <p
               className="mb-10 max-w-lg"
-              style={{ fontSize: "clamp(1rem, 2vw, 1.15rem)", lineHeight: 1.7, color: "rgba(241,245,249,0.55)" }}
+              style={{ fontSize: "clamp(1rem, 2vw, 1.15rem)", lineHeight: 1.7, color: "rgb(var(--fg) / 0.55)" }}
             >
               {hero.description}
-            </motion.p>
+            </p>
 
             {/* CTAs */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mb-12">
+            <div className="flex flex-wrap gap-4 mb-12">
               <a
                 href={hero.primaryCtaHref}
                 onClick={(e) => {
@@ -127,34 +134,34 @@ const Hero = () => {
                 target="_blank"
                 className="flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300"
                 style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  color: "rgba(241,245,249,0.8)",
+                  background: "rgb(var(--ink) / 0.04)",
+                  border: "1px solid rgb(var(--ink) / 0.1)",
+                  color: "rgb(var(--fg) / 0.8)",
                 }}
                 data-cursor="open"
               >
                 <GithubIcon size={16} />
                 {hero.secondaryCtaLabel}
               </a>
-            </motion.div>
+            </div>
 
             {/* Social links */}
-            <motion.div variants={itemVariants} className="flex items-center gap-6">
+            <div className="flex items-center gap-6">
               {hero.status && (
-                <span style={{ fontSize: 12, color: "rgba(241,245,249,0.3)", letterSpacing: "0.1em" }}>{hero.status}</span>
+                <span style={{ fontSize: 12, color: "rgb(var(--fg) / 0.3)", letterSpacing: "0.1em" }}>{hero.status}</span>
               )}
-              {hero.status && hero.location && <div style={{ width: 40, height: 1, background: "rgba(255,255,255,0.1)" }} />}
+              {hero.status && hero.location && <div style={{ width: 40, height: 1, background: "rgb(var(--ink) / 0.1)" }} />}
               {hero.location && (
-                <span style={{ fontSize: 12, color: "rgba(241,245,249,0.3)", letterSpacing: "0.1em" }}>{hero.location}</span>
+                <span style={{ fontSize: 12, color: "rgb(var(--fg) / 0.3)", letterSpacing: "0.1em" }}>{hero.location}</span>
               )}
-            </motion.div>
-          </motion.div>
+            </div>
+          </Reveal>
 
           {/* Right — 3D Scene */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          <Reveal
+            play
+            data-parallax="scene"
+            from={{ scale: 0.8, duration: 1, delay: 0.4 }}
             className="flex-1 relative"
             style={{ minHeight: 400, maxWidth: 500, width: "100%" }}
             aria-hidden="true"
@@ -173,26 +180,25 @@ const Hero = () => {
                 <HeroScene mouse={mouse} />
               </div>
             </Suspense>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
+      <Reveal
+        play
+        from={{ y: -10, delay: 1.5, duration: 0.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         aria-label="Scroll down"
       >
-        <span style={{ fontSize: 10, letterSpacing: "0.3em", color: "rgba(241,245,249,0.3)", fontWeight: 500 }}>
+        <span style={{ fontSize: 10, letterSpacing: "0.3em", color: "rgb(var(--fg) / 0.3)", fontWeight: 500 }}>
           {hero.scrollLabel}
         </span>
-        {/* CSS, not framer-motion: a JS loop restyled this every frame forever, even after scrolling away. */}
+        {/* CSS, not a JS tween: a JS loop restyled this every frame forever, even after scrolling away. */}
         <div className="scroll-hint">
           <ArrowDown size={16} style={{ color: "rgba(79,142,247,0.5)" }} />
         </div>
-      </motion.div>
+      </Reveal>
 
       {/* Bottom fade */}
       <div
@@ -202,7 +208,7 @@ const Hero = () => {
           left: 0,
           right: 0,
           height: 120,
-          background: "linear-gradient(to bottom, transparent, #050816)",
+          background: "linear-gradient(to bottom, transparent, rgb(var(--bg)))",
           pointerEvents: "none",
         }}
       />
