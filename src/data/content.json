@@ -423,7 +423,24 @@
           "AI assistant (Gemini, function calling) that searches rooms, compares prices and pre-fills listing forms — reads only the public API, never the database",
           "Docker images built by GitHub Actions, deployed to a VPS behind Nginx and Cloudflare, Redis-backed rate limiting"
         ],
-        "gallery": []
+        "gallery": [
+          {
+            "image": "/uploads/1796877437380-tro-oi-home.webp",
+            "caption": "Trang chủ Trọ Ơi: tìm trọ theo khu vực, danh mục và tin mới đăng"
+          },
+          {
+            "image": "/uploads/1796877437381-tro-oi-search.webp",
+            "caption": "Trang tìm kiếm với bộ lọc giá, diện tích, tiện ích và lưu tìm kiếm"
+          },
+          {
+            "image": "/uploads/1796877437382-tro-oi-detail.webp",
+            "caption": "Chi tiết tin cho thuê: thư viện ảnh, thông tin người đăng và nút chat"
+          },
+          {
+            "image": "/uploads/1796877437383-tro-oi-market.webp",
+            "caption": "Chợ Ơi: chợ đồ cũ cho người thuê trọ"
+          }
+        ]
       }
     ]
   },
