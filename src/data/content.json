@@ -216,23 +216,23 @@
           },
           {
             "name": "Redux Toolkit",
-            "icon": ""
+            "icon": "/uploads/1796872352968-redux-toolkit.svg"
           },
           {
             "name": "Zustand",
-            "icon": ""
+            "icon": "/uploads/1796872370617-zustand.svg"
           },
           {
             "name": "TanStack Query",
-            "icon": ""
+            "icon": "/uploads/1796872386436-tanstack-query.svg"
           },
           {
             "name": "Ant Design",
-            "icon": ""
+            "icon": "/uploads/1796872325938-ant-design.svg"
           },
           {
             "name": "Shadcn/ui",
-            "icon": ""
+            "icon": "/uploads/1796872407488-shadcn-ui.svg"
           }
         ]
       },
@@ -262,15 +262,15 @@
           },
           {
             "name": "NestJS",
-            "icon": ""
+            "icon": "/uploads/1796872442799-nestjs.svg"
           },
           {
             "name": "Socket.IO",
-            "icon": ""
+            "icon": "/uploads/1796872454130-socket-io.svg"
           },
           {
             "name": "SignalR",
-            "icon": ""
+            "icon": "/uploads/1796872430344-signalr.svg"
           }
         ]
       },
@@ -300,15 +300,15 @@
           },
           {
             "name": "GitHub Actions",
-            "icon": ""
+            "icon": "/uploads/1796872471899-github-actions.svg"
           },
           {
             "name": "Nginx",
-            "icon": ""
+            "icon": "/uploads/1796872483622-nginx.svg"
           },
           {
             "name": "Postman",
-            "icon": ""
+            "icon": "/uploads/1796872492600-postman.svg"
           }
         ]
       }
